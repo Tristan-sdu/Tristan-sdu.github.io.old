@@ -1,0 +1,233 @@
+%%%% 原模板参考了https://www.wondercv.com/的模板
+\documentclass[11pt]{article}
+% disable indent globally
+\setlength{\parindent}{0pt}
+% some general improvements, defines the XeTeX logo
+\usepackage{xltxtra}
+\usepackage{bookmark}
+% use hyperlink for email and url
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{url}
+\urlstyle{tt}
+\usepackage{multicol}
+\usepackage{xcolor}
+%%%% 统一一种颜色，偏蓝色，用于section下划线和fontawesome
+\definecolor{CVBlue}{RGB}{45, 77, 152} % 从校徽上取的师大蓝
+%%另一种师大蓝{RGB}{0,77,255}
+%%% \widthof[]{} 用于特殊对齐是用到
+\usepackage{calc}
+%%%% 利用tikz来定位照片和学校Logo
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+% loading fonts
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\CJKsetecglue{} %% 取消中文与数字之间间隙
+%%%%% 字体需要自己下载安装，注意版权问题，这两种字体应该比较好看，英文Helvetica，中文方正兰亭黑，也是有多种版本，自己试试哪些好看。参考了https://www.wondercv.com/的模板
+%%%%% windows系统好像需要先安装字体，之后下面语句就够了
+%Main document font
+%\setmainfont[
+%  BoldFont = HelveticaNeueLTPro-Md.otf ,
+%]{HelveticaNeueLTPro-Roman.otf}
+%
+%\setCJKmainfont[
+%BoldFont=Pro_GB18030 DemiBold.otf,
+%]{Pro_GB18030.otf}
+%%%%% 字体需要自己下载安装，注意版权问题
+%%%%% linux系统只需要字体路径就行了，如下
+% % Main document font
+\setmainfont[
+Path = Font/,
+  Extension = .otf ,
+  BoldFont = HelveticaNeueLTPro-Md.otf ,
+]{HelveticaNeueLTPro-Roman.otf}
+\setCJKmainfont[
+Path = Font/,
+  Extension = .otf ,
+BoldFont=ProGB18030 DemiBold.otf,
+]{ProGB18030.otf}
+%%%%% 定义更漂亮的“C++”，参考https://tex.stackexchange.com/questions/4302/prettiest-way-to-typeset-c-cplusplus 
+%%%%% 貌似跟具体字体大小有关，需要调下参数，我测试感觉下面的比较好看
+\usepackage{relsize}
+\usepackage{xspace}
+\protected\def\Cpp{{C\nolinebreak[4]\hspace{-.05em}\raisebox{.28ex}{\relsize{-1}++}}\xspace} 
+% use fontawesome
+\usepackage{fontawesome}
+%\newfontfamily{\FA}{[FontAwesome.otf]}
+\usepackage[
+	a4paper,
+	left=1.2cm,
+	right=1.2cm,
+	top=1.5cm,
+	bottom=1cm,
+	nohead
+]{geometry}
+\renewcommand{\baselinestretch}{1.5} %定义行间距1.5
+\usepackage{titlesec}
+\usepackage{enumitem}
+\setlist{noitemsep} % removes spacing from items but leaves space around the whole list
+%\setlist{nosep} % removes all vertical spacing within and around the list
+\setlist[itemize]{topsep=0.25em, leftmargin=*}
+\setlist[enumerate]{topsep=0.25em, leftmargin=*}
+\titleformat{\section}         % Customise the \section command 
+  {\large\bfseries\raggedright} % Make the \section headers large (\Large),
+                               % small capitals (\scshape) and left aligned (\raggedright)
+  {}{0em}                      % Can be used to give a prefix to all sections, like 'Section ...'
+  {}                           % Can be used to insert code before the heading
+  [{\color{CVBlue}\titlerule}]                 % Inserts a horizontal line after the heading
+\titlespacing*{\section}{0cm}{*1.6}{*1.2}
+\usepackage{siunitx}
+\usepackage{amssymb}
+\usepackage{verbatim}
+
+\usepackage{multicol}
+%\xeCJKsetup{CJKspace=true}
+%\xeCJKDeclareCharClass{CJK}{`0 -> `9}    % 设置 0-9 以 CJK 字体输出
+%\normalspacedchars{0,1,2,3,4,5,6,7,8,9} % 0-9 的字符类被还原
+
+
+\begin{document}
+
+\pagenumbering{gobble} % suppress displaying page number
+%%%% 利用tikz来定位照片，部分招聘单位可能需要“以貌取人”
+
+    \begin{tikzpicture}[remember picture, overlay]
+	\node[anchor = north east] at ($(current page.north east)+(-1cm,-1.2cm)$) {\includegraphics[height=2.8cm]{img/avatar.jpg}};
+    \end{tikzpicture}%
+
+
+%%%% 利用tikz来定位学校Logo，这里只在第一页显示，如果需要每页都有，可以考虑在页眉、页脚或者background中加入，不过简历也就一两页，无所谓了
+\begin{tikzpicture}[remember picture, overlay]
+	\node[anchor = north west] at ($(current page.north west)+(0.2cm,-0.2cm)$) {\includegraphics[height=2.5cm]{img/sdu_logo.pdf}};
+\end{tikzpicture}%
+%%%% 利用tikz来定位页脚栏，电子版简历使用，黑白纸质打印效果可能并不好。这里只在第一页显示，如果需要每页都有，页脚或者background中加入。
+\begin{comment}
+    \begin{tikzpicture}[remember picture, overlay] 
+    \node[anchor = south,fill=CVBlue,draw=none,minimum width=\paperwidth,minimum height=1.5em,align=center,font=\footnotesize,text=white] at ($(current page.south)$) 
+    {\faGithubAlt \ \href{https://github.com/leyudame}{https://github.com/leyudame}\qquad
+        \faRssSquare \ \href{https://leyudame.github.io}{https://leyudame.github.io} };
+    \end{tikzpicture}
+\end{comment}
+
+
+%tikzpicture环境很敏感，注释周围的空格、空行都会引起水平距离或垂直距离的变化，
+%
+\centerline{\LARGE\bfseries{崔添} \space \LARGE\bfseries{Cui Tian}}
+
+%\centerline{\normalsize{专业：数学与应用数学（公费师范）}}
+%\centerline{\normalsize{专业：汉语言文学（公费师范）}}
+
+%\centerline{\normalsize{意向岗位：高中数学教师 \quad 专业：学科教学（数学）}}
+
+\centerline{\normalsize{
+		\faPhone \ +86 187 9652 7271 \quad
+		\faEnvelopeO \ \href{mailto:ct@mail.sdu.edu.cn}{ct@mail.sdu.edu.cn}}}
+%%最好用你的edu邮箱
+
+%\centerline{\normalsize{ 
+%  \faExternalLink \ \href{https://leyudame.github.io}{https://leyudame.github.io} \quad
+%  \faGithubAlt \ \href{https://github.com/leyudame}{https://github.com/leyudame}
+%  }}
+ \vspace{1.5ex}
+
+\section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faGraduationCap}\  教育背景}
+
+\textbf{山东大学数学学院}（2023年9月至今）
+
+\qquad 数学与应用数学（数据科学与大数据技术-理学） \qquad 预计2027年6月毕业
+
+\textbf{山东大学土建与水利学院}（2022年9月 -- 2023年7月）
+
+\textbf{江苏省盐城中学}（2019年9月 -- 2022年6月） %\hfill 2019年9月 -- 2022年6月
+
+
+\section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faTrophy}\ 获奖情况}
+\begin{itemize}
+\begin{multicols}{2}
+
+	\item \textbf{奖学金}:
+    
+    2024 年度\ 国家奖学金
+
+    2025 年度\ 国家奖学金
+    
+    2022-2023 山东大学优秀学生一等奖学金
+    
+    2023-2024 山东大学优秀学生一等奖学金
+
+    2024-2025 山东大学优秀学生一等奖学金
+    
+    山东大学特长奖学金（研究创新类、体育素养类）
+    
+	\item \textbf{竞赛}:
+    
+    2022.11 十四届全国大学生数学竞赛一等奖
+    
+    2023.05 十四届全国大学生数学竞赛决赛三等奖
+    
+    2023.11 十五届全国大学生数学竞赛一等奖
+	\item \textbf{学生工作}:
+    
+    山东大学优秀学生记者
+\end{multicols}
+\end{itemize}
+
+
+\section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faFileText}\ 学习成绩}
+\textbf{绩点：$\mathsf{92.99_{/100}} \quad $ 专业排名: $\mathsf{1_{/55}}$}  \
+
+
+
+%\section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faUniversity}\ 实践经历}
+%\textbf{教育实习}
+%\begin{itemize}
+%	\item \textbf{英国剑桥Meridian Primary School}（202X年9-10月）北师大海外中小学实习项目
+%	\item \textbf{京海市高级中学}（202X年9-12月）担任2个班级的实习数学教师和1个班级的实习班主任
+%	\item \textbf{京海小学}（202X年7月）担任支教队数学科组长，设计了《数学之美》系列课程
+%\end{itemize}
+
+%\textbf{交流项目}
+%\begin{itemize}
+%	\item XX大学(University of XX)（202X年X月）
+%	\item YY大学(University of YY)（202X年X月）
+%\end{itemize}
+
+%
+%% increase linespacing [parsep=0.5ex]
+%\begin{itemize}[parsep=0.5ex]
+%  \item 编程语言: C == Python > \Cpp > Java
+%  \item 平台: Linux
+%  \item 开发: 英语六级，博士期间阅读了大量专业英文文献、开源项目英文文档等。
+%\end{itemize}
+%
+
+\section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faUsers}\ 学术探索\&实践经历}
+\begin{itemize}
+    \item \textbf{山东大学人工智能学院}（2025年9月-至今）徐志伟教授课题组RA, 参与强化学习与 AI4Math 方向的科研探索
+    
+    \item \textbf{Ubiquant}（2025年5月 - 2025年11月）数据实习生，负责形式化质检审核等工作
+
+    \item \textbf{北京国际数学研究中心}（2024年11月 - 2025年5月）在抽代形式化实践课程中担任助教
+    
+    \item \textbf{北京国际数学研究中心}（2024年7 - 8月）"AI for Mathematics" 数学形式化与定理证明夏令营优秀结业
+    
+    \item \textbf{山东大学学生乒乓球协会会长}（2023年6月 - 2024年6月）曾组织策划“山大杯”“一校三地”等大型乒乓球比赛
+	
+\end{itemize}
+
+\section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faWrench}\ 工作技能}
+
+\begin{itemize}
+	\item 文字排版：\LaTeX{}，Markdown
+	\item 编程：Lean，Python (课程成绩97/100)，C，C++ (课程成绩98/100)，Matlab
+        \item 英语水平
+        CET6: 551, 能够流畅阅读英语文档材料
+\end{itemize}
+
+\section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faTags}\ 生活与兴趣}
+长期保持运动习惯（乒乓球、游泳、跑步、健身等）；担任过“数彩飞扬”合唱团钢琴伴奏，偶尔练琴保持手感；平时也会做饭，朋友评价不错。
+
+\end{document}
+

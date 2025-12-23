@@ -9,56 +9,32 @@ redirect_from:
 
 {% include base_path %}
 
-Education
-======
-* Ph.D in Version Control Theory, GitHub University, 2018 (expected)
-* M.S. in Jekyll, GitHub University, 2014
-* B.S. in GitHub, GitHub University, 2012
+## 教育背景
+- 2023.09–至今 · 山东大学数学学院 · 数学与应用数学（数据科学与大数据技术），预计 2027.06 毕业
+- 2022.09–2023.07 · 山东大学土建与水利学院
+- 2019.09–2022.06 · 江苏省盐城中学
 
-Work experience
-======
-* Spring 2024: Academic Pages Collaborator
-  * GitHub University
-  * Duties includes: Updates and improvements to template
-  * Supervisor: The Users
+## 成绩
+- 绩点 92.99/100，专业排名 1/55
 
-* Fall 2015: Research Assistant
-  * GitHub University
-  * Duties included: Merging pull requests
-  * Supervisor: Professor Hub
+## 学术探索与实践经历
+- 2025.09–至今 · 山东大学人工智能学院 · 徐志伟教授课题组 RA，强化学习与 AI4Math 方向
+- 2025.05–2025.11 · Ubiquant · 数据实习生，负责形式化质检审核等工作
+- 2024.11–2025.05 · 北京国际数学研究中心 · 抽代形式化实践课程助教
+- 2024.07–2024.08 · 北京国际数学研究中心 · “AI for Mathematics” 数学形式化与定理证明夏令营优秀结业
+- 2023.06–2024.06 · 山东大学学生乒乓球协会会长，组织“山大杯”“一校三地”等赛事
 
-* Summer 2015: Research Assistant
-  * GitHub University
-  * Duties included: Tagging issues
-  * Supervisor: Professor Git
-  
-Skills
-======
-* Skill 1
-* Skill 2
-  * Sub-skill 2.1
-  * Sub-skill 2.2
-  * Sub-skill 2.3
-* Skill 3
+## 奖项与荣誉
+- 2024、2025 国家奖学金
+- 2022–2023、2023–2024、2024–2025 山东大学优秀学生一等奖学金
+- 山东大学特长奖学金（研究创新类、体育素养类）
+- 2022.11 十四届全国大学生数学竞赛一等奖；2023.05 决赛三等奖；2023.11 十五届一等奖
+- 山东大学优秀学生记者
 
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
-  
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Service and leadership
-======
-* Currently signed in to 43 different slack teams
+## 技能
+- 编程：Lean，Python（课程 97/100），C，C++（课程 98/100），Matlab
+- 排版：LaTeX，Markdown
+- 语言：CET6 551，能流畅阅读英文文档
+
+## 生活与兴趣
+乒乓球、游泳、跑步、健身；钢琴（“数彩飞扬”合唱团伴奏）；做饭。
